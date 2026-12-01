@@ -9,7 +9,7 @@ Built from the official
 [JavaScript integration template](https://github.com/GladysAssistant/integration-template-js)
 with [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js).
 
-- User documentation: [English](docs/en.md) · [Français](docs/fr.md)
+- User documentation: [English](docs/en.md) · [Français](docs/fr.md) · [Deutsch](docs/de.md) · [Español](docs/es.md)
 - Requires Gladys **5.1.0** or later (scene actions).
 
 ## Features
@@ -61,7 +61,7 @@ src/vidaa/protocol.js             topics, remote keys
 src/vidaa/certs.js                PEM normalization of the pasted certificate
 src/vidaa/store.js                pairing store under /data
 gladys-assistant-integration.json manifest
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys
 test/                             node --test, fake TV broker + the SDK's fake Gladys
 ```
 

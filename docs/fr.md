@@ -69,17 +69,39 @@ propose :
 L'état est rafraîchi toutes les 30 secondes, et immédiatement quand le
 téléviseur signale un changement (marche, volume, source).
 
-## Scènes
+## Scènes et tableaux de bord
 
-Deux actions sont disponibles dans l'éditeur de scènes :
+### Déclencheurs
+
+Deux déclencheurs sont disponibles dans l'éditeur de scènes :
+
+- **Téléviseur allumé ou éteint** : se déclenche à chaque allumage ou
+  extinction, depuis Gladys, la télécommande ou le téléviseur. Filtrez sur le
+  nouvel état (_Allumé_ / _Éteint_) ; la scène reçoit `state` (`on` ou `off`)
+  et `tv_name`.
+- **Source du téléviseur changée** : se déclenche quand le téléviseur change
+  d'entrée. Filtrez sur le nom de la source (ex. `HDMI1`) ; la scène reçoit
+  `source` et `tv_name`.
+
+Un déclencheur part une fois par changement, jamais pour le premier état lu
+après un démarrage.
+
+### Actions
 
 - **Appuyer sur une touche de la télécommande** : n'importe quelle touche,
   éventuellement plusieurs fois (ex. « Volume - » × 5) ;
 - **Ouvrir une application TV** : par son nom, ex. `Netflix`, `YouTube`,
   `Prime Video`.
 
-Les fonctionnalités de l'appareil (marche, volume, source...) s'utilisent aussi
-avec l'action standard « Contrôler un appareil ».
+Les fonctionnalités de l'appareil (marche, volume, source...) restent
+utilisables avec l'action standard « Contrôler un appareil ».
+
+### Widget de tableau de bord
+
+Le widget **Télécommande TV** affiche l'état du téléviseur (marche, volume,
+source) et propose quatre boutons : marche, volume -, volume + et accueil. Il
+ne réveille jamais le téléviseur de lui-même : il affiche le dernier état
+connu.
 
 ## Certificat client
 

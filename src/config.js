@@ -62,18 +62,24 @@ export function configProblem(config) {
     return {
       en: 'Enter the IP address of the TV in the configuration.',
       fr: "Renseignez l'adresse IP du téléviseur dans la configuration.",
+      de: 'Gib die IP-Adresse des Fernsehers in der Konfiguration ein.',
+      es: 'Introduce la dirección IP del televisor en la configuración.',
     };
   }
   if (!config.tv_mac) {
     return {
       en: 'Enter the MAC address of the TV in the configuration.',
       fr: "Renseignez l'adresse MAC du téléviseur dans la configuration.",
+      de: 'Gib die MAC-Adresse des Fernsehers in der Konfiguration ein.',
+      es: 'Introduce la dirección MAC del televisor en la configuración.',
     };
   }
   if (Boolean(config.client_cert) !== Boolean(config.client_key)) {
     return {
       en: 'The client certificate and its private key go together: fill in both or neither.',
       fr: 'Le certificat client et sa clé privée vont ensemble : renseignez les deux ou aucun.',
+      de: 'Das Client-Zertifikat und sein privater Schlüssel gehören zusammen: Fülle beide oder keines aus.',
+      es: 'El certificado de cliente y su clave privada van juntos: rellena ambos o ninguno.',
     };
   }
   return null;

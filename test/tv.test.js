@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEVICE_POLL_FREQUENCIES } from '@gladysassistant/integration-sdk';
+import { DEVICE_POLL_FREQUENCIES, validateWidgetContent } from '@gladysassistant/integration-sdk';
 import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
 import { normalizeConfig, configProblem } from '../src/config.js';
 import { buildTelevisionDevice, BUTTON_FEATURES, FEATURE } from '../src/devices/television.js';
@@ -8,6 +8,7 @@ import { createTvController, describeError } from '../src/tv.js';
 import { VidaaClient } from '../src/vidaa/client.js';
 import { ACTIONS } from '../src/actions.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
+import { WIDGETS } from '../src/widgets.js';
 import { createFakeTv, tempStore, tick } from './helpers.js';
 
 const config = normalizeConfig({
@@ -258,5 +259,48 @@ test('scene actions send keys and open apps', async () => {
     app: 'Netflix',
   });
   await assert.rejects(SCENE_ACTIONS.send_key(controller, { fields: { key: 'rm -rf' } }));
+  controller.stop();
+});
+
+test('scene triggers fire once per transition, never for the first known state', async () => {
+  const { gladys, controller, tv } = await setup();
+  await controller.refresh();
+  assert.deepEqual(gladys.fake.sceneEvents, []);
+  tv.send('/remoteapp/mobile/broadcast/ui_service/state', { statetype: 'fake_sleep_0' });
+  await tick();
+  tv.send('/remoteapp/mobile/broadcast/ui_service/state', { statetype: 'fake_sleep_0' });
+  await tick();
+  for (const sourceid of ['0', '3']) {
+    tv.send('/remoteapp/mobile/broadcast/ui_service/state', {
+      statetype: 'sourceswitch',
+      sourceid,
+    });
+    await tick();
+  }
+  const events = gladys.fake.sceneEvents.map((e) => [e.key, e.data]);
+  assert.deepEqual(events, [
+    ['power_changed', { state: 'off', tv_name: 'Living room TV' }],
+    ['power_changed', { state: 'on', tv_name: 'Living room TV' }],
+    ['source_changed', { source: 'PlayStation', tv_name: 'Living room TV' }],
+  ]);
+  controller.stop();
+});
+
+test('the tv_remote widget shows the state, in every language, and its buttons act', async () => {
+  const { gladys, controller } = await setup();
+  await controller.refresh();
+  for (const language of ['en', 'fr', 'de', 'es']) {
+    const content = WIDGETS.tv_remote.content(controller, { language });
+    assert.deepEqual(validateWidgetContent(content), []);
+    assert.equal(content.components[0].items[0].value.length > 0, true);
+  }
+  assert.equal(
+    WIDGETS.tv_remote.content(controller, { language: 'de' }).components[0].items[0].value,
+    'An',
+  );
+  const ack = await WIDGETS.tv_remote.action(controller, 'volume_up');
+  assert.ok(ack.en);
+  await assert.rejects(WIDGETS.tv_remote.action(controller, 'nope'));
+  assert.ok(gladys.fake.widgetRefreshes.length > 0);
   controller.stop();
 });

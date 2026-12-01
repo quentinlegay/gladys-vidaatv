@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ACTIONS } from '../src/actions.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
+import { WIDGETS } from '../src/widgets.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
 import { AUTH_METHODS } from '../src/vidaa/credentials.js';
 import { ALL_KEY_NAMES } from '../src/vidaa/protocol.js';
@@ -21,9 +22,11 @@ const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url
 // Every list of form fields the manifest can declare (same field grammar).
 const allFields = [
   ...(manifest.config_schema ?? []),
-  ...[...(manifest.actions ?? []), ...(manifest.scene_actions ?? [])].flatMap(
-    (item) => item.fields ?? [],
-  ),
+  ...[
+    ...(manifest.actions ?? []),
+    ...(manifest.scene_actions ?? []),
+    ...(manifest.scene_triggers ?? []),
+  ].flatMap((item) => item.fields ?? []),
 ];
 
 const keysOf = (list) => (list ?? []).map((entry) => entry.key);
@@ -62,6 +65,26 @@ test('every scene_actions key has an onSceneAction handler, and vice versa', () 
   for (const key of Object.keys(SCENE_ACTIONS)) {
     assert.ok(declared.includes(key), `handler "${key}" is not declared in scene_actions`);
   }
+});
+
+test('every widget has a content handler, and vice versa', () => {
+  assert.ok(manifest.widgets.length >= 1, 'a dashboard widget is expected');
+  assert.deepEqual(keysOf(manifest.widgets).sort(), Object.keys(WIDGETS).sort());
+});
+
+test('scene triggers declare fields and variables, and the code fires them', async () => {
+  assert.ok(manifest.scene_triggers.length >= 1, 'a scene trigger is expected');
+  const source = await readFile(new URL('../src/tv.js', import.meta.url), 'utf8');
+  for (const trigger of manifest.scene_triggers) {
+    assert.ok(trigger.fields?.length > 0, `${trigger.key} has no fields`);
+    assert.ok(trigger.variables?.length > 0, `${trigger.key} has no variables`);
+    assert.ok(source.includes(`'${trigger.key}'`), `${trigger.key} is never fired`);
+  }
+});
+
+test('the integration only uses the local network', () => {
+  assert.deepEqual(manifest.transports, ['local']);
+  assert.equal(manifest.countries, undefined);
 });
 
 test('the keys offered to scenes are keys the TV knows', () => {
@@ -150,16 +173,24 @@ test('the catalog description holds 10 to 100 characters per language', () => {
   }
 });
 
-test('every text is bilingual, placeholders included', () => {
+test('every text is translated in en, fr, de and es, placeholders included', () => {
   const texts = [
     manifest.description,
     ...allFields.flatMap((f) => [f.label, f.description, f.placeholder]),
     ...allFields.flatMap((f) => (f.options ?? []).map((o) => o.label)),
-    ...[...manifest.actions, ...manifest.scene_actions].flatMap((a) => [a.label, a.description]),
+    ...[...manifest.actions, ...manifest.scene_actions, ...manifest.scene_triggers].flatMap((a) => [
+      a.label,
+      a.description,
+    ]),
     ...manifest.scene_actions.flatMap((a) => (a.outputs ?? []).map((o) => o.label)),
+    ...manifest.scene_triggers.flatMap((t) => (t.variables ?? []).map((v) => v.label)),
+    ...manifest.widgets.flatMap((w) => [w.label, w.description]),
   ].filter((text) => text !== undefined);
   for (const text of texts) {
     assert.equal(typeof text, 'object', `plain string text: ${text}`);
-    assert.ok(text.en && text.fr, `missing translation: ${JSON.stringify(text)}`);
+    assert.ok(
+      text.en && text.fr && text.de && text.es,
+      `missing translation: ${JSON.stringify(text)}`,
+    );
   }
 });

@@ -17,6 +17,7 @@ import {
   buildTelevisionDevice,
   deviceIds,
   featureKeyOf,
+  sourceLabel,
   sourceValue,
 } from './devices/television.js';
 import { VidaaAuthError, VidaaClient, VidaaTimeoutError } from './vidaa/client.js';
@@ -43,14 +44,20 @@ const MESSAGES = {
   unreachable: {
     en: 'The TV does not answer. Check that it is on (or in standby with network) and that its IP address is right.',
     fr: "Le téléviseur ne répond pas. Vérifiez qu'il est allumé (ou en veille réseau) et que son adresse IP est correcte.",
+    de: 'Der Fernseher antwortet nicht. Prüfe, ob er eingeschaltet ist (oder im Netzwerk-Standby) und ob seine IP-Adresse stimmt.',
+    es: 'El televisor no responde. Comprueba que está encendido (o en espera con red) y que su dirección IP es correcta.',
   },
   certificate: {
     en: 'The TV refused the secure connection: this model needs the client certificate and its key (see the documentation).',
     fr: 'Le téléviseur a refusé la connexion sécurisée : ce modèle exige le certificat client et sa clé (voir la documentation).',
+    de: 'Der Fernseher hat die sichere Verbindung abgelehnt: Dieses Modell benötigt das Client-Zertifikat und seinen Schlüssel (siehe Dokumentation).',
+    es: 'El televisor ha rechazado la conexión segura: este modelo necesita el certificado de cliente y su clave (consulta la documentación).',
   },
   refused: {
     en: 'The TV refused every login method. Try another authentication method, or add the client certificate.',
     fr: "Le téléviseur a refusé toutes les méthodes de connexion. Essayez une autre méthode d'authentification, ou ajoutez le certificat client.",
+    de: 'Der Fernseher hat alle Anmeldemethoden abgelehnt. Versuche eine andere Authentifizierungsmethode oder füge das Client-Zertifikat hinzu.',
+    es: 'El televisor ha rechazado todos los métodos de inicio de sesión. Prueba otro método de autenticación o añade el certificado de cliente.',
   },
 };
 
@@ -159,10 +166,12 @@ export function createTvController({
   // --- States --------------------------------------------------------------
 
   async function publish(changes) {
+    const before = { ...state };
     Object.assign(state, changes);
     if (!config || configProblem(config)) {
       return;
     }
+    await fireSceneEvents(before, changes);
     const ids = deviceIds(gladys, config);
     const states = [];
     if (changes.power !== undefined && changes.power !== null) {
@@ -188,6 +197,52 @@ export function createTvController({
         logger.debug(`States not published: ${err.message}`);
       }
     }
+  }
+
+  /** Scene triggers: one event per transition, never for the first known value. */
+  async function fireSceneEvents(before, changes) {
+    const events = [];
+    if (
+      (changes.power === 0 || changes.power === 1) &&
+      before.power !== null &&
+      before.power !== changes.power
+    ) {
+      events.push([
+        'power_changed',
+        { state: changes.power === 1 ? 'on' : 'off', tv_name: config.tv_name },
+      ]);
+    }
+    if (
+      typeof changes.source === 'string' &&
+      before.source !== null &&
+      before.source !== changes.source
+    ) {
+      events.push([
+        'source_changed',
+        { source: sourceName(changes.source), tv_name: config.tv_name },
+      ]);
+    }
+    for (const [key, data] of events) {
+      try {
+        await gladys.publishSceneEvent(key, data);
+      } catch (err) {
+        logger.debug(`Scene event ${key} not published: ${err.message}`);
+      }
+    }
+    if (changes.power !== undefined || changes.volume !== undefined || events.length > 0) {
+      try {
+        // Fire-and-forget nudge: the dashboard widget re-pulls its content.
+        await gladys.requestWidgetRefresh('tv_remote');
+      } catch {
+        // Not connected: the widget refreshes on its own `ttl_seconds`.
+      }
+    }
+  }
+
+  /** The name of a source, from its id. */
+  function sourceName(id) {
+    const source = findSource(id);
+    return source ? sourceLabel(source) : String(id);
   }
 
   async function onTvState(tvState) {
@@ -344,11 +399,18 @@ export function createTvController({
       throw new UserError({
         en: `Unknown application "${value}".`,
         fr: `Application « ${value} » inconnue.`,
+        de: `Unbekannte Anwendung „${value}“.`,
+        es: `Aplicación «${value}» desconocida.`,
       });
     }
     const tv = await ensureConnected();
     tv.launchApp(app);
     return app;
+  }
+
+  /** Toggle the power from the dashboard widget. */
+  async function togglePower() {
+    await setPower(state.power !== 1);
   }
 
   async function sendKey(key) {
@@ -374,6 +436,8 @@ export function createTvController({
         throw new UserError({
           en: `Unknown source "${value}".`,
           fr: `Source « ${value} » inconnue.`,
+          de: `Unbekannte Quelle „${value}“.`,
+          es: `Fuente «${value}» desconocida.`,
         });
       }
       const tv = await ensureConnected();
@@ -402,11 +466,15 @@ export function createTvController({
       return {
         en: 'The TV already knows Gladys: no PIN needed, you can use it.',
         fr: 'Le téléviseur connaît déjà Gladys : pas de code nécessaire, vous pouvez l’utiliser.',
+        de: 'Der Fernseher kennt Gladys bereits: Kein PIN nötig, du kannst ihn verwenden.',
+        es: 'El televisor ya conoce a Gladys: no hace falta PIN, puedes usarlo.',
       };
     }
     return {
       en: 'A PIN is displayed on the TV: enter it in the "Confirm pairing" action within a minute.',
       fr: 'Un code est affiché sur le téléviseur : saisissez-le dans l’action « Confirmer l’appairage » dans la minute.',
+      de: 'Auf dem Fernseher wird ein PIN angezeigt: Gib ihn innerhalb einer Minute in der Aktion „Kopplung bestätigen“ ein.',
+      es: 'Se muestra un PIN en el televisor: introdúcelo en la acción «Confirmar el emparejamiento» en menos de un minuto.',
     };
   }
 
@@ -419,12 +487,16 @@ export function createTvController({
         throw new UserError({
           en: 'The TV did not answer: start the pairing again to get a new PIN.',
           fr: "Le téléviseur n'a pas répondu : relancez l'appairage pour obtenir un nouveau code.",
+          de: 'Der Fernseher hat nicht geantwortet: Starte die Kopplung erneut, um einen neuen PIN zu erhalten.',
+          es: 'El televisor no ha respondido: reinicia el emparejamiento para obtener un nuevo PIN.',
         });
       }
       if (err instanceof VidaaAuthError) {
         throw new UserError({
           en: 'The TV refused this PIN: start the pairing again.',
           fr: "Le téléviseur a refusé ce code : relancez l'appairage.",
+          de: 'Der Fernseher hat diesen PIN abgelehnt: Starte die Kopplung erneut.',
+          es: 'El televisor ha rechazado este PIN: reinicia el emparejamiento.',
         });
       }
       throw err;
@@ -434,6 +506,8 @@ export function createTvController({
     return {
       en: 'Paired! Gladys can now control the TV.',
       fr: 'Appairé ! Gladys peut maintenant piloter le téléviseur.',
+      de: 'Gekoppelt! Gladys kann den Fernseher jetzt steuern.',
+      es: '¡Emparejado! Gladys ya puede controlar el televisor.',
     };
   }
 
@@ -445,11 +519,15 @@ export function createTvController({
       return {
         en: `Connected to the TV (${tv.method} login), but it ignores the commands: pair it first.`,
         fr: `Connecté au téléviseur (connexion ${tv.method}), mais il ignore les commandes : appairez-le d'abord.`,
+        de: `Mit dem Fernseher verbunden (${tv.method}-Anmeldung), aber er ignoriert die Befehle: Koppel ihn zuerst.`,
+        es: `Conectado al televisor (inicio de sesión ${tv.method}), pero ignora los comandos: empareja primero.`,
       };
     }
     return {
       en: `Connected to the TV (${tv.method} login), commands accepted. Volume: ${volume.volume_value}.`,
       fr: `Connecté au téléviseur (connexion ${tv.method}), commandes acceptées. Volume : ${volume.volume_value}.`,
+      de: `Mit dem Fernseher verbunden (${tv.method}-Anmeldung), Befehle akzeptiert. Lautstärke: ${volume.volume_value}.`,
+      es: `Conectado al televisor (inicio de sesión ${tv.method}), comandos aceptados. Volumen: ${volume.volume_value}.`,
     };
   }
 
@@ -462,6 +540,8 @@ export function createTvController({
     return {
       en: 'Pairing forgotten. Start the pairing again to get a new PIN.',
       fr: "Appairage oublié. Relancez l'appairage pour obtenir un nouveau code.",
+      de: 'Kopplung vergessen. Starte die Kopplung erneut, um einen neuen PIN zu erhalten.',
+      es: 'Emparejamiento olvidado. Reinicia el emparejamiento para obtener un nuevo PIN.',
     };
   }
 
@@ -480,6 +560,8 @@ export function createTvController({
     refresh,
     setValue,
     sendKey,
+    togglePower,
+    sourceName,
     launchApp,
     startPairing,
     confirmPairing,
