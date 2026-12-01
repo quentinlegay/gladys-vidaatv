@@ -1,6 +1,6 @@
 {
   "name": "gladys-vidaatv",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Gladys Assistant external integration to control Hisense TVs running VIDAA OS.",
   "type": "module",

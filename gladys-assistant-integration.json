@@ -8,8 +8,8 @@
     "de": "Steuere deinen Hisense-Fernseher mit VIDAA OS: Betrieb, Lautstärke, Quellen, Apps, Fernbedienung.",
     "es": "Controla tu TV Hisense con VIDAA OS: encendido, volumen, fuentes, apps y mando."
   },
-  "version": "0.1.1",
-  "docker_image": "ghcr.io/quentinlegay/gladys-vidaatv:0.1.1",
+  "version": "0.2.0",
+  "docker_image": "ghcr.io/quentinlegay/gladys-vidaatv:0.2.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/quentinlegay/gladys-vidaatv/main/cover.png",
   "categories": ["multimedia"],
