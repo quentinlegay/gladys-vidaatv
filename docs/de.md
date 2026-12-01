@@ -1,0 +1,145 @@
+# Hisense VIDAA TV
+
+Steuere einen Hisense-Fernseher mit **VIDAA OS** über Gladys: Betrieb,
+Lautstärke, Fernbedienungstasten, Quellen (HDMI...) und Anwendungen (Netflix,
+YouTube...). Gladys kommuniziert über dein lokales Netzwerk mit dem Fernseher,
+genauso wie die VIDAA-Mobil-App („VIDAA“ / „RemoteNOW“): Ein Cloud-Konto ist
+nicht nötig.
+
+## Bevor du beginnst
+
+- Fernseher und Gladys müssen im selben lokalen Netzwerk sein.
+- Weise dem Fernseher eine **feste IP-Adresse** zu (DHCP-Reservierung im
+  Router): Die Integration erreicht ihn über diese Adresse.
+- Notiere die **MAC-Adresse** des Fernsehers: am Fernseher unter _Einstellungen
+  > Netzwerk > Netzwerkinformationen_ (oder _Info_). Nimm die Adresse der
+  > Schnittstelle, die der Fernseher nutzt (WLAN oder Ethernet). Sie identifiziert
+  > den Fernseher in Gladys und dient zum Einschalten.
+- Um den Fernseher über Gladys einzuschalten, aktiviere den Netzwerk-Standby:
+  _Einstellungen > Netzwerk > Wake on LAN_ / _Wake on Wireless LAN_ (der Name
+  hängt vom Modell ab) oder _Einstellungen > System > Energie > Schnellstart_.
+
+## Konfiguration
+
+| Feld                              | Eingabe                                                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **IP-Adresse des Fernsehers**     | z. B. `192.168.1.50`                                                                                         |
+| **MAC-Adresse des Fernsehers**    | z. B. `aa:bb:cc:dd:ee:ff` (beliebiges Format: `-`, `:` oder keines)                                          |
+| **Name des Fernsehers**           | Der Name des Geräts in Gladys                                                                                |
+| **Authentifizierungsmethode**     | _Automatisch_ lassen: Die Integration probiert alle von den VIDAA-Firmwares genutzten Methoden               |
+| **Client-Zertifikat / Schlüssel** | Nur für Fernseher, die sie verlangen, siehe [unten](#client-zertifikat)                                      |
+| **Wake-on-LAN-Broadcast-Adresse** | Nur wenn sich der Fernseher nicht einschaltet: die Broadcast-Adresse deines Netzwerks, z. B. `192.168.1.255` |
+
+Speichere die Konfiguration.
+
+## Kopplung
+
+Wie die Mobil-App muss Gladys einmal vom Fernseher autorisiert werden:
+
+1. Schalte den Fernseher ein.
+2. Klicke im Konfigurationsbildschirm der Integration auf **Kopplung starten**.
+   Auf dem Fernseher erscheint ein PIN (4 Ziffern).
+3. Klicke innerhalb einer Minute auf **Kopplung bestätigen**, gib den PIN ein
+   und bestätige.
+4. Die Meldung „Gekoppelt!“ bestätigt es. **Verbindung testen** zeigt jederzeit,
+   ob der Fernseher die Befehle von Gladys akzeptiert.
+
+Die Kopplung wird von der Integration gespeichert und übersteht Neustarts.
+**Kopplung vergessen** löscht sie (nützlich nach einem Fernseherwechsel oder
+Werksreset).
+
+## Den Fernseher zu Gladys hinzufügen
+
+Öffne den Tab **Erkennung** der Integration und füge den Fernseher hinzu. Er
+bietet:
+
+| Funktion                                                | Wirkung                                                          |
+| ------------------------------------------------------- | ---------------------------------------------------------------- |
+| Power                                                   | Schaltet den Fernseher ein (Wake-on-LAN oder Taste) und aus      |
+| Volume                                                  | Stellt die Lautstärke ein (0-100), folgt Änderungen am Fernseher |
+| Volume up/down, Mute                                    | Fernbedienungstasten                                             |
+| Channel up/down                                         | Fernbedienungstasten                                             |
+| Up, Down, Left, Right, OK, Back, Exit, Menu, Home, Info | Navigationstasten                                                |
+| Play, Pause, Stop, Rewind, Fast forward                 | Wiedergabetasten                                                 |
+| Source                                                  | Wechselt den Eingang (die Liste kommt vom Fernseher)             |
+| Application                                             | Öffnet eine Anwendung (die Liste kommt vom Fernseher)            |
+
+Der Zustand wird alle 30 Sekunden aktualisiert und sofort, wenn der Fernseher
+eine Änderung meldet (Betrieb, Lautstärke, Quelle).
+
+## Szenen und Dashboards
+
+### Auslöser
+
+Im Szeneneditor stehen zwei Auslöser zur Verfügung:
+
+- **Fernseher ein- oder ausgeschaltet**: wird bei jedem Ein- oder Ausschalten
+  ausgelöst, ob über Gladys, die Fernbedienung oder den Fernseher selbst. Filtere
+  nach dem neuen Zustand (_An_ / _Aus_); die Szene erhält `state` (`on` oder
+  `off`) und `tv_name`.
+- **Quelle des Fernsehers geändert**: wird ausgelöst, wenn der Fernseher den
+  Eingang wechselt. Filtere nach dem Namen der Quelle (z. B. `HDMI1`); die Szene
+  erhält `source` und `tv_name`.
+
+Ein Auslöser feuert einmal pro Änderung, nie für den ersten nach einem Start
+gelesenen Zustand.
+
+### Aktionen
+
+- **Fernbedienungstaste drücken**: jede Taste der Fernbedienung, auf Wunsch
+  mehrmals (z. B. „Leiser“ × 5);
+- **TV-Anwendung öffnen**: anhand ihres Namens, z. B. `Netflix`, `YouTube`,
+  `Prime Video`.
+
+Die Gerätefunktionen (Betrieb, Lautstärke, Quelle...) lassen sich auch mit der
+Standardaktion „Ein Gerät steuern“ nutzen.
+
+### Dashboard-Widget
+
+Das Widget **TV-Fernbedienung** zeigt den Zustand des Fernsehers (Betrieb,
+Lautstärke, Quelle) und bietet vier Schaltflächen: Betrieb, Leiser, Lauter und
+Startseite. Es weckt den Fernseher nie von selbst auf: Es zeigt den zuletzt
+bekannten Zustand.
+
+## Client-Zertifikat
+
+Neuere VIDAA-Firmwares akzeptieren nur die sichere Verbindung eines Clients, der
+das Zertifikat der offiziellen Mobil-App vorweist (gegenseitiges TLS). Dieses
+Zertifikat wird **nicht** mit der Integration geliefert. Wenn **Verbindung
+testen** meldet, dass der Fernseher die sichere Verbindung abgelehnt hat:
+
+1. Besorge das Client-Zertifikat und den privaten Schlüssel der VIDAA-App: Die
+   Community dokumentiert, wie man sie aus der App extrahiert
+   ([pyvidaa — obtaining the client certificate](https://github.com/warrenrees/myhisense-tv#readme),
+   [protocol analysis](https://github.com/warrenrees/myhisense-tv/blob/main/VIDAA_PROTOCOL_ANALYSIS.md)).
+2. Füge das Zertifikat (`-----BEGIN CERTIFICATE-----...`) in **Client-Zertifikat**
+   und den Schlüssel (`-----BEGIN PRIVATE KEY-----...`) in **Privater
+   Client-Schlüssel** ein. Beim Einfügen verlorene Zeilenumbrüche werden
+   automatisch wiederhergestellt, auch eine Base64-kodierte Datei wird
+   akzeptiert.
+3. Speichere und koppele erneut.
+
+## Fehlerbehebung
+
+- **„Der Fernseher antwortet nicht“**: Der Fernseher ist ohne Netzwerk-Standby
+  aus, oder seine IP-Adresse hat sich geändert. Prüfe die Adresse und aktiviere
+  den Netzwerk-Standby (siehe oben).
+- **„Der Fernseher hat alle Anmeldemethoden abgelehnt“**: Erzwinge eine andere
+  Authentifizierungsmethode oder füge das Client-Zertifikat hinzu.
+- **Verbunden, aber „er ignoriert die Befehle“**: Führe die Kopplung durch.
+- **Der Fernseher schaltet sich nicht ein**: Aktiviere Wake on LAN am Fernseher,
+  prüfe die MAC-Adresse (WLAN und Ethernet haben verschiedene) und setze die
+  Broadcast-Adresse deines Netzwerks. Manche Modelle wachen nur aus einem kurzen
+  Standby auf.
+- **Der PIN erscheint nicht**: Der Fernseher hat möglicherweise die maximale
+  Anzahl gekoppelter Geräte erreicht: Entferne alte in seinen Einstellungen und
+  versuche es erneut.
+
+Die Logs der Integration findest du auf der Seite der Integration in Gladys
+(Überwachung).
+
+## Danksagung
+
+Das VIDAA-Protokoll wurde von der Community dokumentiert, insbesondere von den
+Projekten [pyvidaa](https://github.com/warrenrees/myhisense-tv) und
+[hisensetv](https://github.com/newAM/hisensetv).

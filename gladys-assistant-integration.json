@@ -4,7 +4,9 @@
   "name": "Hisense VIDAA TV",
   "description": {
     "en": "Control your Hisense TV running VIDAA OS: power, volume, sources, apps and remote.",
-    "fr": "Pilotez votre TV Hisense sous VIDAA : marche, volume, sources, applis et télécommande."
+    "fr": "Pilotez votre TV Hisense sous VIDAA : marche, volume, sources, applis et télécommande.",
+    "de": "Steuere deinen Hisense-Fernseher mit VIDAA OS: Betrieb, Lautstärke, Quellen, Apps, Fernbedienung.",
+    "es": "Controla tu TV Hisense con VIDAA OS: encendido, volumen, fuentes, apps y mando."
   },
   "version": "0.1.1",
   "docker_image": "ghcr.io/quentinlegay/gladys-vidaatv:0.1.1",
@@ -18,18 +20,24 @@
       "type": "section",
       "label": {
         "en": "Getting started",
-        "fr": "Pour commencer"
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
       "description": {
         "en": "Gladys talks to the TV over your local network, like the VIDAA mobile app. Give the TV a fixed IP address in your router, fill in its IP and MAC addresses (Settings > Network on the TV), save, then run the \"Start pairing\" action and enter the PIN shown on the TV.",
-        "fr": "Gladys dialogue avec le téléviseur sur votre réseau local, comme l'application mobile VIDAA. Donnez une IP fixe au téléviseur dans votre box, renseignez ses adresses IP et MAC (Paramètres > Réseau sur la TV), enregistrez, puis lancez l'action « Démarrer l'appairage » et saisissez le code affiché sur la TV."
+        "fr": "Gladys dialogue avec le téléviseur sur votre réseau local, comme l'application mobile VIDAA. Donnez une IP fixe au téléviseur dans votre box, renseignez ses adresses IP et MAC (Paramètres > Réseau sur la TV), enregistrez, puis lancez l'action « Démarrer l'appairage » et saisissez le code affiché sur la TV.",
+        "de": "Gladys kommuniziert wie die VIDAA-App über dein lokales Netzwerk mit dem Fernseher. Weise dem Fernseher im Router eine feste IP-Adresse zu, trage seine IP- und MAC-Adresse ein (Einstellungen > Netzwerk am Fernseher), speichere, starte dann die Aktion „Kopplung starten“ und gib den am Fernseher angezeigten PIN ein.",
+        "es": "Gladys se comunica con el televisor por tu red local, como la app móvil de VIDAA. Asigna una IP fija al televisor en tu router, introduce sus direcciones IP y MAC (Ajustes > Red en el televisor), guarda, ejecuta la acción «Iniciar el emparejamiento» e introduce el PIN que muestra el televisor."
       },
       "links": [
         {
           "url": "https://github.com/quentinlegay/gladys-vidaatv/blob/main/docs/en.md",
           "label": {
             "en": "Documentation",
-            "fr": "Documentation"
+            "fr": "Documentation",
+            "de": "Dokumentation",
+            "es": "Documentación"
           }
         }
       ]
@@ -39,11 +47,15 @@
       "type": "string",
       "label": {
         "en": "TV IP address",
-        "fr": "Adresse IP du téléviseur"
+        "fr": "Adresse IP du téléviseur",
+        "de": "IP-Adresse des Fernsehers",
+        "es": "Dirección IP del televisor"
       },
       "placeholder": {
         "en": "e.g. 192.168.1.50",
-        "fr": "ex. 192.168.1.50"
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
       },
       "required": true
     },
@@ -52,15 +64,21 @@
       "type": "string",
       "label": {
         "en": "TV MAC address",
-        "fr": "Adresse MAC du téléviseur"
+        "fr": "Adresse MAC du téléviseur",
+        "de": "MAC-Adresse des Fernsehers",
+        "es": "Dirección MAC del televisor"
       },
       "description": {
         "en": "Identifies the TV and turns it on with Wake-on-LAN. Use the address of the interface in use (Wi-Fi or Ethernet).",
-        "fr": "Identifie le téléviseur et l'allume par Wake-on-LAN. Utilisez l'adresse de l'interface utilisée (Wi-Fi ou Ethernet)."
+        "fr": "Identifie le téléviseur et l'allume par Wake-on-LAN. Utilisez l'adresse de l'interface utilisée (Wi-Fi ou Ethernet).",
+        "de": "Identifiziert den Fernseher und schaltet ihn per Wake-on-LAN ein. Verwende die Adresse der genutzten Schnittstelle (WLAN oder Ethernet).",
+        "es": "Identifica el televisor y lo enciende con Wake-on-LAN. Usa la dirección de la interfaz en uso (Wi-Fi o Ethernet)."
       },
       "placeholder": {
         "en": "e.g. aa:bb:cc:dd:ee:ff",
-        "fr": "ex. aa:bb:cc:dd:ee:ff"
+        "fr": "ex. aa:bb:cc:dd:ee:ff",
+        "de": "z. B. aa:bb:cc:dd:ee:ff",
+        "es": "p. ej. aa:bb:cc:dd:ee:ff"
       },
       "required": true
     },
@@ -69,7 +87,9 @@
       "type": "string",
       "label": {
         "en": "TV name",
-        "fr": "Nom du téléviseur"
+        "fr": "Nom du téléviseur",
+        "de": "Name des Fernsehers",
+        "es": "Nombre del televisor"
       },
       "required": false,
       "default": "Hisense TV"
@@ -79,11 +99,15 @@
       "type": "section",
       "label": {
         "en": "Advanced",
-        "fr": "Avancé"
+        "fr": "Avancé",
+        "de": "Erweitert",
+        "es": "Avanzado"
       },
       "description": {
         "en": "Recent VIDAA firmware only accepts the secure connection of the official mobile app: paste its client certificate and private key below (see the documentation). Leave empty if the TV connects without them.",
-        "fr": "Les firmwares VIDAA récents n'acceptent que la connexion sécurisée de l'application mobile officielle : collez ci-dessous son certificat client et sa clé privée (voir la documentation). Laissez vide si le téléviseur se connecte sans."
+        "fr": "Les firmwares VIDAA récents n'acceptent que la connexion sécurisée de l'application mobile officielle : collez ci-dessous son certificat client et sa clé privée (voir la documentation). Laissez vide si le téléviseur se connecte sans.",
+        "de": "Neuere VIDAA-Firmware akzeptiert nur die sichere Verbindung der offiziellen Mobil-App: Füge unten ihr Client-Zertifikat und ihren privaten Schlüssel ein (siehe Dokumentation). Leer lassen, wenn sich der Fernseher auch ohne verbindet.",
+        "es": "El firmware reciente de VIDAA solo acepta la conexión segura de la app móvil oficial: pega abajo su certificado de cliente y su clave privada (consulta la documentación). Déjalo vacío si el televisor se conecta sin ellos."
       }
     },
     {
@@ -91,11 +115,15 @@
       "type": "select",
       "label": {
         "en": "Authentication method",
-        "fr": "Méthode d'authentification"
+        "fr": "Méthode d'authentification",
+        "de": "Authentifizierungsmethode",
+        "es": "Método de autenticación"
       },
       "description": {
         "en": "Leave \"Automatic\" unless the TV refuses the connection.",
-        "fr": "Laissez « Automatique » sauf si le téléviseur refuse la connexion."
+        "fr": "Laissez « Automatique » sauf si le téléviseur refuse la connexion.",
+        "de": "Lass „Automatisch“ eingestellt, außer der Fernseher lehnt die Verbindung ab.",
+        "es": "Deja «Automático» salvo que el televisor rechace la conexión."
       },
       "required": false,
       "default": "auto",
@@ -104,35 +132,45 @@
           "value": "auto",
           "label": {
             "en": "Automatic",
-            "fr": "Automatique"
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
           }
         },
         {
           "value": "modern",
           "label": {
             "en": "Dynamic (recent firmware)",
-            "fr": "Dynamique (firmware récent)"
+            "fr": "Dynamique (firmware récent)",
+            "de": "Dynamisch (neue Firmware)",
+            "es": "Dinámico (firmware reciente)"
           }
         },
         {
           "value": "middle",
           "label": {
             "en": "Dynamic (2020-2023 firmware)",
-            "fr": "Dynamique (firmware 2020-2023)"
+            "fr": "Dynamique (firmware 2020-2023)",
+            "de": "Dynamisch (Firmware 2020-2023)",
+            "es": "Dinámico (firmware 2020-2023)"
           }
         },
         {
           "value": "legacy",
           "label": {
             "en": "Dynamic (legacy)",
-            "fr": "Dynamique (ancien)"
+            "fr": "Dynamique (ancien)",
+            "de": "Dynamisch (alt)",
+            "es": "Dinámico (antiguo)"
           }
         },
         {
           "value": "static",
           "label": {
             "en": "Fixed login (old firmware)",
-            "fr": "Identifiant fixe (ancien firmware)"
+            "fr": "Identifiant fixe (ancien firmware)",
+            "de": "Fester Login (alte Firmware)",
+            "es": "Acceso fijo (firmware antiguo)"
           }
         }
       ]
@@ -142,11 +180,15 @@
       "type": "secret",
       "label": {
         "en": "Client certificate (PEM)",
-        "fr": "Certificat client (PEM)"
+        "fr": "Certificat client (PEM)",
+        "de": "Client-Zertifikat (PEM)",
+        "es": "Certificado de cliente (PEM)"
       },
       "placeholder": {
         "en": "-----BEGIN CERTIFICATE-----...",
-        "fr": "-----BEGIN CERTIFICATE-----..."
+        "fr": "-----BEGIN CERTIFICATE-----...",
+        "de": "-----BEGIN CERTIFICATE-----...",
+        "es": "-----BEGIN CERTIFICATE-----..."
       },
       "required": false
     },
@@ -155,11 +197,15 @@
       "type": "secret",
       "label": {
         "en": "Client private key (PEM)",
-        "fr": "Clé privée du client (PEM)"
+        "fr": "Clé privée du client (PEM)",
+        "de": "Privater Client-Schlüssel (PEM)",
+        "es": "Clave privada del cliente (PEM)"
       },
       "placeholder": {
         "en": "-----BEGIN PRIVATE KEY-----...",
-        "fr": "-----BEGIN PRIVATE KEY-----..."
+        "fr": "-----BEGIN PRIVATE KEY-----...",
+        "de": "-----BEGIN PRIVATE KEY-----...",
+        "es": "-----BEGIN PRIVATE KEY-----..."
       },
       "required": false
     },
@@ -168,15 +214,21 @@
       "type": "string",
       "label": {
         "en": "Wake-on-LAN broadcast address",
-        "fr": "Adresse de broadcast Wake-on-LAN"
+        "fr": "Adresse de broadcast Wake-on-LAN",
+        "de": "Wake-on-LAN-Broadcast-Adresse",
+        "es": "Dirección de broadcast de Wake-on-LAN"
       },
       "description": {
         "en": "Only if the TV does not turn on: the broadcast address of your network.",
-        "fr": "Uniquement si le téléviseur ne s'allume pas : l'adresse de broadcast de votre réseau."
+        "fr": "Uniquement si le téléviseur ne s'allume pas : l'adresse de broadcast de votre réseau.",
+        "de": "Nur wenn sich der Fernseher nicht einschaltet: die Broadcast-Adresse deines Netzwerks.",
+        "es": "Solo si el televisor no se enciende: la dirección de broadcast de tu red."
       },
       "placeholder": {
         "en": "e.g. 192.168.1.255",
-        "fr": "ex. 192.168.1.255"
+        "fr": "ex. 192.168.1.255",
+        "de": "z. B. 192.168.1.255",
+        "es": "p. ej. 192.168.1.255"
       },
       "required": false
     }
@@ -186,11 +238,15 @@
       "key": "pair_start",
       "label": {
         "en": "Start pairing",
-        "fr": "Démarrer l'appairage"
+        "fr": "Démarrer l'appairage",
+        "de": "Kopplung starten",
+        "es": "Iniciar el emparejamiento"
       },
       "description": {
         "en": "Displays a PIN on the TV.",
-        "fr": "Affiche un code sur le téléviseur."
+        "fr": "Affiche un code sur le téléviseur.",
+        "de": "Zeigt einen PIN auf dem Fernseher an.",
+        "es": "Muestra un PIN en el televisor."
       },
       "timeout_seconds": 30
     },
@@ -198,11 +254,15 @@
       "key": "pair_confirm",
       "label": {
         "en": "Confirm pairing",
-        "fr": "Confirmer l'appairage"
+        "fr": "Confirmer l'appairage",
+        "de": "Kopplung bestätigen",
+        "es": "Confirmar el emparejamiento"
       },
       "description": {
         "en": "Enter the PIN displayed on the TV.",
-        "fr": "Saisissez le code affiché sur le téléviseur."
+        "fr": "Saisissez le code affiché sur le téléviseur.",
+        "de": "Gib den am Fernseher angezeigten PIN ein.",
+        "es": "Introduce el PIN que muestra el televisor."
       },
       "timeout_seconds": 30,
       "fields": [
@@ -211,11 +271,15 @@
           "type": "string",
           "label": {
             "en": "PIN",
-            "fr": "Code"
+            "fr": "Code",
+            "de": "PIN",
+            "es": "PIN"
           },
           "placeholder": {
             "en": "e.g. 1234",
-            "fr": "ex. 1234"
+            "fr": "ex. 1234",
+            "de": "z. B. 1234",
+            "es": "p. ej. 1234"
           },
           "required": true
         }
@@ -225,7 +289,9 @@
       "key": "test_connection",
       "label": {
         "en": "Test the connection",
-        "fr": "Tester la connexion"
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
       },
       "timeout_seconds": 30
     },
@@ -233,7 +299,9 @@
       "key": "reset_pairing",
       "label": {
         "en": "Forget the pairing",
-        "fr": "Oublier l'appairage"
+        "fr": "Oublier l'appairage",
+        "de": "Kopplung vergessen",
+        "es": "Olvidar el emparejamiento"
       },
       "timeout_seconds": 10
     }
@@ -243,11 +311,15 @@
       "key": "send_key",
       "label": {
         "en": "Press a TV remote key",
-        "fr": "Appuyer sur une touche de la télécommande"
+        "fr": "Appuyer sur une touche de la télécommande",
+        "de": "Fernbedienungstaste drücken",
+        "es": "Pulsar una tecla del mando"
       },
       "description": {
         "en": "Sends a key of the remote to the Hisense TV.",
-        "fr": "Envoie une touche de la télécommande au téléviseur Hisense."
+        "fr": "Envoie une touche de la télécommande au téléviseur Hisense.",
+        "de": "Sendet eine Fernbedienungstaste an den Hisense-Fernseher.",
+        "es": "Envía una tecla del mando al televisor Hisense."
       },
       "timeout_seconds": 30,
       "fields": [
@@ -256,7 +328,9 @@
           "type": "select",
           "label": {
             "en": "Key",
-            "fr": "Touche"
+            "fr": "Touche",
+            "de": "Taste",
+            "es": "Tecla"
           },
           "required": true,
           "options": [
@@ -264,252 +338,324 @@
               "value": "KEY_POWER",
               "label": {
                 "en": "Power",
-                "fr": "Marche/Arrêt"
+                "fr": "Marche/Arrêt",
+                "de": "Ein/Aus",
+                "es": "Encendido/Apagado"
               }
             },
             {
               "value": "KEY_VOLUMEUP",
               "label": {
                 "en": "Volume up",
-                "fr": "Volume +"
+                "fr": "Volume +",
+                "de": "Lauter",
+                "es": "Subir volumen"
               }
             },
             {
               "value": "KEY_VOLUMEDOWN",
               "label": {
                 "en": "Volume down",
-                "fr": "Volume -"
+                "fr": "Volume -",
+                "de": "Leiser",
+                "es": "Bajar volumen"
               }
             },
             {
               "value": "KEY_MUTE",
               "label": {
                 "en": "Mute",
-                "fr": "Muet"
+                "fr": "Muet",
+                "de": "Stumm",
+                "es": "Silencio"
               }
             },
             {
               "value": "KEY_CHANNELUP",
               "label": {
                 "en": "Channel up",
-                "fr": "Chaîne +"
+                "fr": "Chaîne +",
+                "de": "Kanal +",
+                "es": "Canal +"
               }
             },
             {
               "value": "KEY_CHANNELDOWN",
               "label": {
                 "en": "Channel down",
-                "fr": "Chaîne -"
+                "fr": "Chaîne -",
+                "de": "Kanal -",
+                "es": "Canal -"
               }
             },
             {
               "value": "KEY_UP",
               "label": {
                 "en": "Up",
-                "fr": "Haut"
+                "fr": "Haut",
+                "de": "Hoch",
+                "es": "Arriba"
               }
             },
             {
               "value": "KEY_DOWN",
               "label": {
                 "en": "Down",
-                "fr": "Bas"
+                "fr": "Bas",
+                "de": "Runter",
+                "es": "Abajo"
               }
             },
             {
               "value": "KEY_LEFT",
               "label": {
                 "en": "Left",
-                "fr": "Gauche"
+                "fr": "Gauche",
+                "de": "Links",
+                "es": "Izquierda"
               }
             },
             {
               "value": "KEY_RIGHT",
               "label": {
                 "en": "Right",
-                "fr": "Droite"
+                "fr": "Droite",
+                "de": "Rechts",
+                "es": "Derecha"
               }
             },
             {
               "value": "KEY_OK",
               "label": {
                 "en": "OK",
-                "fr": "OK"
+                "fr": "OK",
+                "de": "OK",
+                "es": "OK"
               }
             },
             {
               "value": "KEY_RETURNS",
               "label": {
                 "en": "Back",
-                "fr": "Retour"
+                "fr": "Retour",
+                "de": "Zurück",
+                "es": "Atrás"
               }
             },
             {
               "value": "KEY_EXIT",
               "label": {
                 "en": "Exit",
-                "fr": "Quitter"
+                "fr": "Quitter",
+                "de": "Beenden",
+                "es": "Salir"
               }
             },
             {
               "value": "KEY_HOME",
               "label": {
                 "en": "Home",
-                "fr": "Accueil"
+                "fr": "Accueil",
+                "de": "Startseite",
+                "es": "Inicio"
               }
             },
             {
               "value": "KEY_MENU",
               "label": {
                 "en": "Menu",
-                "fr": "Menu"
+                "fr": "Menu",
+                "de": "Menü",
+                "es": "Menú"
               }
             },
             {
               "value": "KEY_INFO",
               "label": {
                 "en": "Info",
-                "fr": "Info"
+                "fr": "Info",
+                "de": "Info",
+                "es": "Info"
               }
             },
             {
               "value": "KEY_PLAY",
               "label": {
                 "en": "Play",
-                "fr": "Lecture"
+                "fr": "Lecture",
+                "de": "Wiedergabe",
+                "es": "Reproducir"
               }
             },
             {
               "value": "KEY_PAUSE",
               "label": {
                 "en": "Pause",
-                "fr": "Pause"
+                "fr": "Pause",
+                "de": "Pause",
+                "es": "Pausa"
               }
             },
             {
               "value": "KEY_STOP",
               "label": {
                 "en": "Stop",
-                "fr": "Stop"
+                "fr": "Stop",
+                "de": "Stopp",
+                "es": "Detener"
               }
             },
             {
               "value": "KEY_BACK",
               "label": {
                 "en": "Rewind",
-                "fr": "Retour rapide"
+                "fr": "Retour rapide",
+                "de": "Zurückspulen",
+                "es": "Rebobinar"
               }
             },
             {
               "value": "KEY_FORWARDS",
               "label": {
                 "en": "Fast forward",
-                "fr": "Avance rapide"
+                "fr": "Avance rapide",
+                "de": "Vorspulen",
+                "es": "Avance rápido"
               }
             },
             {
               "value": "KEY_SUBTITLE",
               "label": {
                 "en": "Subtitles",
-                "fr": "Sous-titres"
+                "fr": "Sous-titres",
+                "de": "Untertitel",
+                "es": "Subtítulos"
               }
             },
             {
               "value": "KEY_RED",
               "label": {
                 "en": "Red",
-                "fr": "Rouge"
+                "fr": "Rouge",
+                "de": "Rot",
+                "es": "Rojo"
               }
             },
             {
               "value": "KEY_GREEN",
               "label": {
                 "en": "Green",
-                "fr": "Vert"
+                "fr": "Vert",
+                "de": "Grün",
+                "es": "Verde"
               }
             },
             {
               "value": "KEY_YELLOW",
               "label": {
                 "en": "Yellow",
-                "fr": "Jaune"
+                "fr": "Jaune",
+                "de": "Gelb",
+                "es": "Amarillo"
               }
             },
             {
               "value": "KEY_BLUE",
               "label": {
                 "en": "Blue",
-                "fr": "Bleu"
+                "fr": "Bleu",
+                "de": "Blau",
+                "es": "Azul"
               }
             },
             {
               "value": "KEY_0",
               "label": {
                 "en": "Digit 0",
-                "fr": "Chiffre 0"
+                "fr": "Chiffre 0",
+                "de": "Ziffer 0",
+                "es": "Dígito 0"
               }
             },
             {
               "value": "KEY_1",
               "label": {
                 "en": "Digit 1",
-                "fr": "Chiffre 1"
+                "fr": "Chiffre 1",
+                "de": "Ziffer 1",
+                "es": "Dígito 1"
               }
             },
             {
               "value": "KEY_2",
               "label": {
                 "en": "Digit 2",
-                "fr": "Chiffre 2"
+                "fr": "Chiffre 2",
+                "de": "Ziffer 2",
+                "es": "Dígito 2"
               }
             },
             {
               "value": "KEY_3",
               "label": {
                 "en": "Digit 3",
-                "fr": "Chiffre 3"
+                "fr": "Chiffre 3",
+                "de": "Ziffer 3",
+                "es": "Dígito 3"
               }
             },
             {
               "value": "KEY_4",
               "label": {
                 "en": "Digit 4",
-                "fr": "Chiffre 4"
+                "fr": "Chiffre 4",
+                "de": "Ziffer 4",
+                "es": "Dígito 4"
               }
             },
             {
               "value": "KEY_5",
               "label": {
                 "en": "Digit 5",
-                "fr": "Chiffre 5"
+                "fr": "Chiffre 5",
+                "de": "Ziffer 5",
+                "es": "Dígito 5"
               }
             },
             {
               "value": "KEY_6",
               "label": {
                 "en": "Digit 6",
-                "fr": "Chiffre 6"
+                "fr": "Chiffre 6",
+                "de": "Ziffer 6",
+                "es": "Dígito 6"
               }
             },
             {
               "value": "KEY_7",
               "label": {
                 "en": "Digit 7",
-                "fr": "Chiffre 7"
+                "fr": "Chiffre 7",
+                "de": "Ziffer 7",
+                "es": "Dígito 7"
               }
             },
             {
               "value": "KEY_8",
               "label": {
                 "en": "Digit 8",
-                "fr": "Chiffre 8"
+                "fr": "Chiffre 8",
+                "de": "Ziffer 8",
+                "es": "Dígito 8"
               }
             },
             {
               "value": "KEY_9",
               "label": {
                 "en": "Digit 9",
-                "fr": "Chiffre 9"
+                "fr": "Chiffre 9",
+                "de": "Ziffer 9",
+                "es": "Dígito 9"
               }
             }
           ]
@@ -519,7 +665,9 @@
           "type": "number",
           "label": {
             "en": "Number of presses",
-            "fr": "Nombre d'appuis"
+            "fr": "Nombre d'appuis",
+            "de": "Anzahl der Tastendrücke",
+            "es": "Número de pulsaciones"
           },
           "required": false,
           "default": 1,
@@ -533,7 +681,9 @@
           "type": "boolean",
           "label": {
             "en": "Key sent",
-            "fr": "Touche envoyée"
+            "fr": "Touche envoyée",
+            "de": "Taste gesendet",
+            "es": "Tecla enviada"
           }
         }
       ]
@@ -542,11 +692,15 @@
       "key": "launch_app",
       "label": {
         "en": "Open a TV application",
-        "fr": "Ouvrir une application TV"
+        "fr": "Ouvrir une application TV",
+        "de": "TV-Anwendung öffnen",
+        "es": "Abrir una aplicación del televisor"
       },
       "description": {
         "en": "Opens an application of the Hisense TV, by its name.",
-        "fr": "Ouvre une application du téléviseur Hisense, par son nom."
+        "fr": "Ouvre une application du téléviseur Hisense, par son nom.",
+        "de": "Öffnet eine Anwendung des Hisense-Fernsehers anhand ihres Namens.",
+        "es": "Abre una aplicación del televisor Hisense por su nombre."
       },
       "timeout_seconds": 30,
       "fields": [
@@ -555,11 +709,15 @@
           "type": "string",
           "label": {
             "en": "Application",
-            "fr": "Application"
+            "fr": "Application",
+            "de": "Anwendung",
+            "es": "Aplicación"
           },
           "placeholder": {
             "en": "e.g. Netflix",
-            "fr": "ex. Netflix"
+            "fr": "ex. Netflix",
+            "de": "z. B. Netflix",
+            "es": "p. ej. Netflix"
           },
           "required": true
         }
@@ -570,10 +728,154 @@
           "type": "string",
           "label": {
             "en": "Opened application",
-            "fr": "Application ouverte"
+            "fr": "Application ouverte",
+            "de": "Geöffnete Anwendung",
+            "es": "Aplicación abierta"
           }
         }
       ]
+    }
+  ],
+  "transports": ["local"],
+  "scene_triggers": [
+    {
+      "key": "power_changed",
+      "label": {
+        "en": "TV switched on or off",
+        "fr": "Téléviseur allumé ou éteint",
+        "de": "Fernseher ein- oder ausgeschaltet",
+        "es": "Televisor encendido o apagado"
+      },
+      "description": {
+        "en": "Fires when the TV turns on or goes off, whoever pressed the button.",
+        "fr": "Se déclenche quand le téléviseur s'allume ou s'éteint, quel que soit l'auteur.",
+        "de": "Wird ausgelöst, wenn der Fernseher ein- oder ausgeschaltet wird, egal von wem.",
+        "es": "Se activa cuando el televisor se enciende o se apaga, sin importar quién lo haga."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "An",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state (on or off)",
+            "fr": "Nouvel état (on ou off)",
+            "de": "Neuer Zustand (on oder off)",
+            "es": "Nuevo estado (on u off)"
+          }
+        },
+        {
+          "key": "tv_name",
+          "type": "string",
+          "label": {
+            "en": "TV name",
+            "fr": "Nom du téléviseur",
+            "de": "Name des Fernsehers",
+            "es": "Nombre del televisor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "source_changed",
+      "label": {
+        "en": "TV source changed",
+        "fr": "Source du téléviseur changée",
+        "de": "Quelle des Fernsehers geändert",
+        "es": "Fuente del televisor cambiada"
+      },
+      "description": {
+        "en": "Fires when the TV switches to another input (HDMI, TV...).",
+        "fr": "Se déclenche quand le téléviseur passe sur une autre entrée (HDMI, TV...).",
+        "de": "Wird ausgelöst, wenn der Fernseher auf einen anderen Eingang (HDMI, TV...) wechselt.",
+        "es": "Se activa cuando el televisor cambia a otra entrada (HDMI, TV...)."
+      },
+      "fields": [
+        {
+          "key": "source",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Source name",
+            "fr": "Nom de la source",
+            "de": "Name der Quelle",
+            "es": "Nombre de la fuente"
+          },
+          "placeholder": {
+            "en": "e.g. HDMI1",
+            "fr": "ex. HDMI1",
+            "de": "z. B. HDMI1",
+            "es": "p. ej. HDMI1"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "source",
+          "type": "string",
+          "label": {
+            "en": "New source",
+            "fr": "Nouvelle source",
+            "de": "Neue Quelle",
+            "es": "Nueva fuente"
+          }
+        },
+        {
+          "key": "tv_name",
+          "type": "string",
+          "label": {
+            "en": "TV name",
+            "fr": "Nom du téléviseur",
+            "de": "Name des Fernsehers",
+            "es": "Nombre del televisor"
+          }
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "key": "tv_remote",
+      "label": {
+        "en": "TV remote",
+        "fr": "Télécommande TV",
+        "de": "TV-Fernbedienung",
+        "es": "Mando del televisor"
+      },
+      "icon": "tv",
+      "action_timeout_seconds": 30
     }
   ]
 }

@@ -62,9 +62,21 @@ Go to the **Discovery** tab of the integration and add the TV. It offers:
 The state is refreshed every 30 seconds, and immediately when the TV reports a
 change (power, volume, source).
 
-## Scenes
+## Scenes and dashboards
 
-Two actions are available in the scene editor:
+### Triggers
+
+Two triggers are available in the scene editor:
+
+- **TV switched on or off**: fires whenever the TV turns on or goes off, from
+  Gladys, the remote or the TV itself. Filter on the new state (_On_ / _Off_);
+  the scene receives `state` (`on` or `off`) and `tv_name`.
+- **TV source changed**: fires when the TV switches input. Filter on the source
+  name (e.g. `HDMI1`); the scene receives `source` and `tv_name`.
+
+A trigger fires once per change, never for the first state read after a start.
+
+### Actions
 
 - **Press a TV remote key**: any key of the remote, optionally several times
   (e.g. "Volume down" × 5);
@@ -73,6 +85,12 @@ Two actions are available in the scene editor:
 
 The device features (power, volume, source...) can also be used with the
 standard "Control a device" action.
+
+### Dashboard widget
+
+The **TV remote** widget shows the state of the TV (power, volume, source) and
+offers four buttons: power, volume down, volume up and home. It never wakes the
+TV up by itself: it displays the last known state.
 
 ## Client certificate
 

@@ -10,6 +10,16 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Scene triggers: "TV switched on or off" and "TV source changed", fired once
+  per change.
+- "TV remote" dashboard widget: state of the TV and power, volume and home
+  buttons.
+- German and Spanish translations of the manifest, the messages, the widget and
+  the documentation (`docs/de.md`, `docs/es.md`).
+- The manifest declares the `local` transport.
+
 ## [0.1.1] - 2026-11-24
 
 ### Added

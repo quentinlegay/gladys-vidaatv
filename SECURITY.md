@@ -1,12 +1,12 @@
-# Security policy
+# Security policy of the Hisense VIDAA TV integration
 
 ## Reporting a vulnerability
 
 Please do **not** report a security problem in a public issue, pull request or
 forum post.
 
-Report it privately through GitHub instead: open the **Security** tab of this
-repository, then **Report a vulnerability**.
+Report it privately through GitHub instead: open the **Security** tab of the
+[gladys-vidaatv repository](https://github.com/quentinlegay/gladys-vidaatv/security), then **Report a vulnerability**.
 
 No such button? Private reporting is not enabled yet: open an issue that only
 asks the maintainers for a private contact, without any detail of the problem,

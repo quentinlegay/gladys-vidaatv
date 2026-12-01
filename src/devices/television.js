@@ -72,7 +72,7 @@ const MAX_OPTIONS = 50;
 
 /** The value a source is selected by: its id. */
 export const sourceValue = (source) => String(source.sourceid);
-const sourceLabel = (source) =>
+export const sourceLabel = (source) =>
   String(source.displayname || source.sourcename || `Source ${source.sourceid}`);
 
 /** The value an app is selected by: its name, the one field every firmware sends. */

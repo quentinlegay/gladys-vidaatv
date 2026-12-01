@@ -38,6 +38,7 @@ src/tv.js                         TV controller: state, commands, pairing, Wake-
 src/devices/television.js         the Gladys device (features, supported options)
 src/actions.js                    manifest `actions` handlers (Configuration screen)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
+src/widgets.js                    dashboard widget content and actions (manifest `widgets`)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
 src/vidaa/client.js               MQTT client of the TV: credential fallback, requests, pairing
 src/vidaa/credentials.js          VIDAA credential generation (pinned by a reference vector)
@@ -45,7 +46,7 @@ src/vidaa/protocol.js             topics and remote keys
 src/vidaa/certs.js                PEM normalization of the pasted client certificate
 src/vidaa/store.js                pairing store (uuid, method, tokens) under /data
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys (mandatory)
 test/                             node --test: fake TV broker (test/helpers.js) + the SDK's fake Gladys
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
@@ -90,7 +91,7 @@ test/                             node --test: fake TV broker (test/helpers.js) 
   `type: "provider"`: 5.1.0). `test/manifest.test.js` ties the manifest to the
   code (defaults, action, scene and widget handlers): change both sides
   together.
-- **User-facing text** is bilingual (English and French): action messages,
+- **User-facing text** is multilingual (en, fr, de, es): action messages,
   manifest texts, and `docs/en.md` / `docs/fr.md`, kept in sync.
 - **Style.** Prettier formats, ESLint catches mistakes. Comments explain why,
   in English. Tests never touch the network.
