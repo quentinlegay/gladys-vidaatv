@@ -1,0 +1,56 @@
+# -----------------------------------------------------------------------------
+# Store admission checks: replays, against this repository, the validation the
+# hourly indexer of the Gladys integration store runs
+# (https://github.com/GladysAssistant/integration-store): manifest schema and
+# code rules, user docs (docs/*.md), cover image, categories, and the Docker
+# image on its registry.
+#
+# The registry check depends on the event:
+#   - pull requests: skipped (`--skip-image-check`). A pull request that bumps
+#     `version` and `docker_image` references a tag the release has not pushed
+#     yet; every other check still runs, and the skipped image is reported as a
+#     warning;
+#   - push to main, manual run, weekly schedule: full check. The manifest on
+#     main is what the indexer reads, so its image must exist and be pullable
+#     anonymously (a ghcr.io package left private gets the integration dropped
+#     from the catalog: the schedule catches it).
+#
+# The release commit is pushed with the default GITHUB_TOKEN, which triggers no
+# workflow: run this one by hand (Actions -> Store check) once the release has
+# published the image, if you want the confirmation right away.
+# -----------------------------------------------------------------------------
+name: Store check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays, 06:17 UTC
+
+# The validator only reads the code: no write scope for the token.
+permissions:
+  contents: read
+
+jobs:
+  store-check:
+    runs-on: ubuntu-latest
+    name: Store admission checks
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false # no git push here
+
+      # The validator requires Node 24 (its `engines`).
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Validate against the store rules
+        env:
+          SKIP_IMAGE_CHECK: ${{ github.event_name == 'pull_request' && '--skip-image-check' || '' }}
+        run: npx --yes github:GladysAssistant/integration-store . $SKIP_IMAGE_CHECK

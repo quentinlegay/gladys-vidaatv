@@ -12,9 +12,8 @@
 # (amd64 only, never pushed), so a broken Dockerfile shows up here rather than
 # in a release.
 #
-# The store validator (`npx github:GladysAssistant/integration-store .`) is not
-# a gate here: it also checks that the manifest's `docker_image` exists on its
-# registry, which is false until the first release.
+# The store validator (`npx github:GladysAssistant/integration-store .`) runs
+# in its own workflow, store-check.yml.
 # -----------------------------------------------------------------------------
 name: CI
 
